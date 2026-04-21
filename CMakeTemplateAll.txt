@@ -1,0 +1,70 @@
+if (NOT SAMPLE_NAME)
+   message(FATAL_ERROR "You must define non-empty SAMPLE_NAME variable before including this template")
+else()
+   message(STATUS "SAMPLE_NAME: ${SAMPLE_NAME}")
+endif()
+
+if (NOT SAMPLE_SOURCE_FILES)
+   message(FATAL_ERROR "You must define non-empty SAMPLE_SOURCE_FILES variable before including this template")
+else()
+   message(STATUS "SAMPLE_SOURCE_FILES: ${SAMPLE_SOURCE_FILES}")
+endif()
+
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+message(STATUS "CMAKE_CURRENT_SOURCE_DIR: ${CMAKE_CURRENT_SOURCE_DIR}")
+get_filename_component(CPP_DEMOS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} DIRECTORY)
+get_filename_component(DEMOS_DIRECTORY ${CPP_DEMOS_DIRECTORY} DIRECTORY)
+get_filename_component(ROOT_DIRECTORY ${DEMOS_DIRECTORY} DIRECTORY)
+message(STATUS "ROOT_DIRECTORY: ${ROOT_DIRECTORY}")
+
+# opencv4 depends
+# find_package(OpenCV REQUIRED)
+# message(STATUS "OpenCV version: ${OpenCV_VERSION}")
+# message(STATUS "OpenCV include directories: ${OpenCV_INCLUDE_DIRS}")
+# message(STATUS "OpenCV libraries: ${OpenCV_LIBS}")
+
+find_package(OpenCV REQUIRED COMPONENTS
+    core
+    imgproc
+    imgcodecs
+)
+include_directories(${OpenCV_INCLUDE_DIRS})
+
+# onnx runtime
+# WARNING: OpenRT references static ONNX Runtime library!
+set(OnnxRuntime_Include ../3rd_party/linux/onnxruntime)
+include_directories(${OnnxRuntime_Include})
+message(STATUS "onnx runtime include: ${OnnxRuntime_Include}")
+
+set(ThirdPartyLib_Include ../3rd_party)
+include_directories(${ThirdPartyLib_Include})
+message(STATUS "third party include: ${ThirdPartyLib_Include}")
+
+include_directories(${ThirdPartyLib_Include}/)
+
+#rpprt depends
+set(RppRT_DIR /usr/local/rpp)
+set(RppRT_LIBS ${RppRT_DIR}/lib)
+set(RppRT_INCLUDE_DIRS "${RppRT_DIR}/include")
+link_directories(${RppRT_LIBS})
+include_directories(${RppRT_INCLUDE_DIRS})
+
+#samples common depends
+include_directories(../common/)
+set(LOGGER_SOURCES
+	../common/logging.cpp
+   # ${ROOT_DIRECTORY}/demos/cpp_demos/3rd_party/rpp_perf/src/rpp_perf.c
+)
+
+# rpp_perf
+# include_directories(${ROOT_DIRECTORY}/demos/cpp_demos/3rd_party/rpp_perf/include/)
+# set(RPP_PREF_SOURCES
+#    ${ROOT_DIRECTORY}/demos/cpp_demos/3rd_party/rpp_perf/src/rpp_perf.c
+# )
+
+#sample
+set(rpprt_libs RppRT nvonnxparser caffeparser urpp rpp_perf)
+
+add_executable(${SAMPLE_NAME} ${SAMPLE_SOURCE_FILES} ${LOGGER_SOURCES} ${PARSE_SOURCES} ${CJSON_SOURCES} ${RPP_PREF_SOURCES})
+target_link_libraries(${SAMPLE_NAME} ${OpenCV_LIBS} ${rpprt_libs} pthread)

@@ -1,0 +1,18 @@
+{
+  "yolov8m_config.json":
+  [
+
+    {
+      "fusion_config"    :  "",
+      "dyn_freq_config"  :  "auto",
+      "use_dyn_freq"     :  false,
+      "use_weight_int4"  :  false,
+      "sram_default_size_efficiency":0.9,
+      "sram_stack_size"  :  1048576,
+      "weight_buffer"    :  1048576,
+      "bfloat16 inputs"  :  [],
+      "bfloat16 outputs" :  [],
+      "infer_flag"       :  ["YOLOV8M_CONV_SWISH_FUSE"]
+    }
+  ]
+}

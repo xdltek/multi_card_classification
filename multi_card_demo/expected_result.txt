@@ -1,0 +1,8 @@
+relative_path,label
+artichoke.JPEG,artichoke
+binoculars.jpeg,binoculars
+fig.JPEG,fig
+hog.JPEG,hog
+liner.JPEG,liner
+ostrich.JPEG,ostrich
+reflex_camera.jpeg,reflex camera
